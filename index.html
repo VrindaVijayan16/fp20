@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎨 Color Palette Picker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s ease;
+    }
+    header {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+    .color-box {
+      width: 100%;
+      padding-bottom: 100%; /* makes it square */
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .color-box:hover {
+      transform: scale(1.05);
+    }
+    .selected {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body style="background-color: #FFFFFF">
+
+  <header id="appBar">🎨 Color Palette Picker</header>
+
+  <div class="grid" id="colorGrid"></div>
+
+  <div class="selected" id="selectedText">Selected Color: #FFFFFF</div>
+
+  <script>
+    const colors = [
+      "#FF0000", "#00FF00", "#0000FF", "#FFFF00",
+      "#FFA500", "#800080", "#008080", "#00FFFF",
+      "#A52A2A", "#FFC0CB", "#4B0082", "#C0FF00",
+      "#808080", "#000000"
+    ];
+
+    const colorGrid = document.getElementById("colorGrid");
+    const selectedText = document.getElementById("selectedText");
+    const appBar = document.getElementById("appBar");
+
+    // Generate grid items
+    colors.forEach(color => {
+      const box = document.createElement("div");
+      box.className = "color-box";
+      box.style.backgroundColor = color;
+      box.onclick = () => {
+        document.body.style.backgroundColor = color;
+        appBar.style.backgroundColor = color;
+        appBar.style.color = "#000"; // keep text visible
+        selectedText.textContent = `Selected Color: ${color.toUpperCase()}`;
+      };
+      colorGrid.appendChild(box);
+    });
+  </script>
+
+</body>
+</html>
